@@ -3,12 +3,18 @@
   "name": "ai.twobit/twobit",
   "title": "Two Bit",
   "description": "B2B data API: search people and companies, work emails, phone numbers, live profile pulls.",
+  "repository": {
+    "url": "https://github.com/twobit-ai/twobit-api",
+    "source": "github"
+  },
   "websiteUrl": "https://twobit.ai/mcp",
   "icons": [
     {
       "src": "https://twobit.ai/apple-touch-icon.png",
       "mimeType": "image/png",
-      "sizes": ["180x180"]
+      "sizes": [
+        "180x180"
+      ]
     }
   ],
   "version": "1.0.1",
