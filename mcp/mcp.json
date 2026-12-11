@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "twobit": {
+      "url": "https://api.twobit.ai/mcp",
+      "headers": {
+        "X-API-Key": "<key>"
+      }
+    }
+  }
+}

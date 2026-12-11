@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.twobit/twobit",
+  "title": "Two Bit",
+  "description": "B2B data API: search people and companies, work emails, phone numbers, live profile pulls.",
+  "websiteUrl": "https://twobit.ai/mcp",
+  "icons": [
+    {
+      "src": "https://twobit.ai/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "version": "1.0.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.twobit.ai/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Two Bit API key. Sign up at https://twobit.ai/signup for 100 free credits.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
