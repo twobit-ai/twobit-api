@@ -2,7 +2,7 @@
 
 Two Bit is a B2B data API for people and company data: search 800M+ people and 100M+ companies, enrich contacts with work emails and phone numbers, verify emails, and pull live profiles on demand.
 
-This repository holds the OpenAPI file, runnable examples and the MCP server setup. The full reference is at [twobit.ai/docs](https://twobit.ai/docs).
+This repository contains the official Python and TypeScript clients, 58 public API operations, workflow examples and the MCP server setup. The full reference is at [twobit.ai/docs](https://twobit.ai/docs).
 
 | | |
 |---|---|
@@ -14,6 +14,52 @@ This repository holds the OpenAPI file, runnable examples and the MCP server set
 | Live pull at request time | `fresh=true`, $0.10 on every plan |
 | MCP server | `https://api.twobit.ai/mcp`, registry name `ai.twobit/twobit` |
 | OpenAPI | [`openapi.json`](openapi.json) (OpenAPI 3.1) |
+
+## Python and TypeScript clients
+
+Set `TWO_BIT_API_KEY` in your server environment. Both clients send one request per call and never retry automatically. The account check is free. A database company lookup uses one credit on Free and is included on Pro.
+
+### Python 3.10+
+
+```sh
+python -m pip install "twobit-api @ git+https://github.com/twobit-ai/twobit-api.git@v0.1.0"
+```
+
+```python
+from twobit_api import TwoBit
+client = TwoBit()
+print(client.check_key())
+print(client.company("microsoft.com"))
+```
+
+### Node.js 20+ with TypeScript or JavaScript (ES modules)
+
+```sh
+npm install github:twobit-ai/twobit-api#v0.1.0
+```
+
+```ts
+import { TwoBit } from "twobit-api";
+const client = new TwoBit();
+console.log(await client.checkKey());
+console.log(await client.company("microsoft.com"));
+```
+
+| Task | Python | TypeScript |
+|---|---|---|
+| Look up a profile | `profile(username)` | `profile(username)` |
+| Match names to employers | `enrich_by_name(people)` | `enrichByName(people)` |
+| Search people | `search_people(filters)` | `searchPeople(filters)` |
+| Search companies | `search_companies(filters)` | `searchCompanies(filters)` |
+| Search openings | `search_jobs(filters)` | `searchJobs(filters)` |
+| Verify addresses | `verify_emails(emails)` | `verifyEmails(emails)` |
+
+For a live profile, use `profile(username, fresh=True)` in Python or `profile(username, {fresh: true})` in TypeScript. Each successful live profile costs $0.10. Other operations use the exact path from the [API reference](https://twobit.ai/docs), for example `client.request("GET", "/v1/people/fields")`. Pass `query` and `body` as keyword arguments in Python or as properties of the third argument in TypeScript. CSV downloads return bytes. Catch `TwoBitError` for HTTP errors and check `status`, `body` and `retry_after` (Node uses `retryAfter`).
+
+## Workflow examples
+
+- **LangChain** — install `langchain-core` alongside the Python client. Pass [company_by_domain](examples/langchain_company.py) to your agent or run `company_by_domain.invoke({"domain": "microsoft.com"})`. [Tool documentation](https://docs.langchain.com/oss/python/langchain/tools)
+- **n8n** — import [the workflow JSON](examples/n8n-company.json). Open **Look up company**, select a Header Auth credential with name `X-API-Key` and your key as the value, edit the domain and run manually. The file contains no credentials. [HTTP Request documentation](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/)
 
 ## Quickstart
 
@@ -67,7 +113,7 @@ The registry entry is in [`mcp/server.json`](mcp/server.json). More at [twobit.a
 | What is this company hiring for, and who runs the search? | `POST /v1/companies/hiring`, `GET /v1/jobs/hiring-team` |
 | Which companies match these filters? | `POST /v1/companies/search` |
 
-## All 58 endpoints
+## 58 public endpoints
 
 ### People
 

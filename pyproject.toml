@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twobit-api"
+version = "0.1.0"
+description = "Two Bit client for B2B people, company, job and email data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+
+[project.urls]
+Documentation = "https://twobit.ai/docs"
+Repository = "https://github.com/twobit-ai/twobit-api"
+
+[tool.setuptools]
+packages = ["twobit_api"]
