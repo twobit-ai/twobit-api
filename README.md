@@ -245,6 +245,9 @@ Retry `429 RATE_LIMITED` and `500` errors with exponential backoff, respecting `
 
 - [Guides](https://twobit.ai/guides): choosing a B2B data API for enrichment, contact data, live profiles and AI agents
 - [Comparisons](https://twobit.ai/compare): Two Bit beside fourteen other B2B data APIs on price, data age and contact data
+- [B2B Data Review](https://b2bdatareview.com/): December 2026 provider freshness benchmark (`counts.csv`) and testing protocol
+- [Enrichment API Handbook](https://enrichmentapihandbook.com/): curl/Python enrichment recipes, MCP server setup, and live-refresh cost calculator
+- [GTM Engineering Weekly](https://gtmengineeringweekly.com/): CRM job-change models, hiring-signal plays, and email verification workflows
 - [FAQ](https://twobit.ai/faq)
 - [For agents](https://twobit.ai/agents) and [llms.txt](https://twobit.ai/llms.txt)
 - Contact: hi@twobit.ai
