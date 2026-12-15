@@ -3,7 +3,7 @@
  "info": {
   "title": "Two Bit API",
   "version": "1.0",
-  "description": "Query profiles, companies, contacts, jobs, posts, articles, enrichment, and email deliverability.\n\n**Your key:** send it as the `X-API-Key` header. `Authorization: Bearer <key>` works too.\n\n**AI agents (MCP):** every endpoint below is also a tool on the MCP server at `https://api.twobit.ai/mcp`\n(Streamable HTTP, same key and same credits). Claude Code:\n`claude mcp add --transport http twobit https://api.twobit.ai/mcp --header \"X-API-Key: <key>\"`.\n\n**Plans & pricing:**\n- **Free (pay-as-you-go):** starts with **100 credits** and a daily live-call limit of **100 req/24h**. Top up prepaid\n  credits anytime at **USD 0.10/credit** (no subscription required).\n  - **0 credits (free on all plans):** `/health`, metadata helpers (`/v1/people/fields`,\n    `/v1/people/field-values`, `/v1/companies/fields`, `/v1/companies/field-values`), async count status\n    (`/v1/people/count/{countId}`), and email validation polling (`/v1/emails/verify/{jobId}`, `/v1/emails/verify/{jobId}/results`).\n  - **1 credit per HTTP 200:** single lookups, database/cached (`fresh=false`) endpoints (including company\n    lookups by domain) and count submissions.\n  - **1 credit per result returned:** search endpoints (Free search cap: up to **25 results** per request,\n    `limit <= 25`).\n  - **1 credit per item:** batch endpoints (`/v1/people/enrich/by-*`, `/v1/people/by-*`, `/v1/emails/verify`), up to\n    **20 items** per request on Free.\n  - **Bulk CSV & async exports:** `/v1/people/exports*`, `/v1/companies/exports*` and `/v1/people/enrich/csv`\n    require an Unlimited plan (`403 SUBSCRIPTION_REQUIRED`).\n- **Unlimited (USD 399/mo) & Enterprise:** **0 credits** on all database and cached (`fresh=false`) endpoints,\n  bulk CSV/async exports included, no Free search/batch caps, and a **5,000 req/24h** live daily limit on Unlimited\n  (custom on Enterprise). Live pulls (`fresh=true` and live-only endpoints) are billed via prepaid credits\n  (USD 0.10/credit on Unlimited; custom on Enterprise).\n\n**Database vs live (`fresh=true`) & 30-day cache:** profile, company, and job detail endpoints default to database and\ncached records (`fresh=false`, cached for **30 days** — 0 credits on Unlimited/Enterprise, 1 credit on Free). Pass\n`fresh=true` to fetch live data (1 credit, or 2 credits for a company looked up by `domain`; live profile lookups also run\nemail deliverability verification) and refresh the 30-day cache.\n\n**Cost:** live lookups and live-only endpoints cost 1 credit per HTTP 200 answer, unless the endpoint says otherwise:\n`/v1/people/post` and `/v1/companies/details?domain=...&fresh=true` cost 2 credits, and `/v1/people/activity-time` costs 3\ncredits. Database searches cost 1 credit per result returned on Free (a search needs `limit` credits on hand; an\nempty page is free). Errors are free. `X-Credits-Remaining` shows what's left.\n\n**Limit:** your key has a daily limit for live calls, counted over the last 24 hours (100 req/24h on Free, 5,000\nreq/24h on Unlimited). Some live endpoints use more than one call of it. `X-Quota-Limit` and `X-Quota-Remaining` show\nwhere you are.\n\n**Support:** include the `X-Trace-Id` response header, if present, when asking about a specific request.\n\n**Timeouts:** allow 60 seconds. Most answers take 1-3 seconds.\n\n**More pages:** where an answer has a `paginationToken`, send it back, with `start` moved on by the number of items you\ngot. Other endpoints take `page` or `offset`.\n\n## Errors\n\nEvery error looks like `{\"message\": \"...\", \"code\": \"...\"}`.\n\n| Status | Code | What to do |\n|---|---|---|\n| 400 | `BAD_REQUEST` | Check the parameters (including Free caps: `limit <= 25` on search, `<= 20` items on batch) |\n| 401 | `UNAUTHORIZED` | Check your API key |\n| 403 | `KEY_DISABLED` | Use another key |\n| 403 | `ACCOUNT_SUSPENDED` | Contact us |\n| 403 | `SUBSCRIPTION_REQUIRED` | Activate an Unlimited plan (USD 399/mo) for bulk CSV and async export endpoints |\n| 403 | `INSUFFICIENT_CREDITS` | Add prepaid credits |\n| 404 | `NOT_FOUND` | It doesn't exist, or isn't public |\n| 429 | `QUOTA_EXCEEDED` | Your daily limit is used up. `Retry-After` gives the seconds to wait |\n| 429 | `RATE_LIMITED` | We're at capacity. Try again shortly |\n| 500 | `SERVICE_UNAVAILABLE`, `INTERNAL_ERROR` | Try again in a moment |\n"
+  "description": "Query profiles, companies, contacts, jobs, posts, articles, enrichment, and email deliverability.\n\n**Your key:** send it as the `X-API-Key` header. `Authorization: Bearer <key>` works too.\n\n**AI agents (MCP):** every endpoint below is also a tool on the MCP server at `https://api.twobit.ai/mcp`\n(Streamable HTTP, same key and same credits). Claude Code:\n`claude mcp add --transport http twobit https://api.twobit.ai/mcp --header \"X-API-Key: <key>\"`.\n\n**Plans & pricing:**\n- **Free (pay-as-you-go):** starts with **100 credits** and a daily live-call limit of **100 req/24h**. Top up prepaid\n  credits anytime at **USD 0.10/credit** (no subscription required).\n  - **0 credits (free on all plans):** `/health`, metadata helpers (`/v1/people/fields`,\n    `/v1/people/field-values`, `/v1/companies/fields`, `/v1/companies/field-values`), async count status\n    (`/v1/people/count/{countId}`), and email validation polling (`/v1/emails/verify/{jobId}`, `/v1/emails/verify/{jobId}/results`).\n  - **1 credit per HTTP 200:** single lookups, database/cached (`fresh=false`) endpoints (including company\n    lookups by domain) and count submissions.\n  - **1 credit per result returned:** search endpoints (Free search cap: up to **25 results** per request,\n    `limit <= 25`).\n  - **1 credit per item:** batch endpoints (`/v1/people/enrich/by-*`, `/v1/people/by-*`, `/v1/emails/verify`), up to\n    **20 items** per request on Free.\n  - **Bulk CSV & async exports:** `/v1/people/exports*`, `/v1/companies/exports*` and `/v1/people/enrich/csv`\n    require Pro or Enterprise (`403 SUBSCRIPTION_REQUIRED`).\n- **Pro** costs USD 129/mo for solopreneurs and small teams only.\n  We will notify you before moving an organization we classify\n  as an enterprise to the USD 399/mo Enterprise plan. Live requests use prepaid credits.\n- **Enterprise (USD 399/mo)** includes live requests at no extra cost, up to 1 per minute per account.\n- **Both paid plans** include all database and cached lookups, bulk CSV and async exports at 0 credits.\n  The Free search and batch caps do not apply.\n\n**Database vs live:** profile, company and job details default to cached data (up to **30 days** old).\nPass `fresh=true` to fetch live data and refresh the cache. Live profile lookups also verify email deliverability.\n\n**Live costs on Free and Pro:** most successful calls cost 1 credit. `/v1/people/post` and\n`/v1/companies/details?domain=...&fresh=true` cost 2 credits. `/v1/people/activity-time` costs 3 credits.\nOn Free, a database search needs `limit` credits on hand and charges only for results returned.\nErrors are free. `X-Credits-Remaining` shows the balance.\n\n**Fair use:** Pro and Enterprise allow 5 non-live requests per minute per account (field lists, count and\nverification polling, and export status and download don't count). Enterprise allows\n1 live request per minute per account, including `fresh=true` and live-only endpoints.\nOver either limit you get `429 RATE_LIMITED` with `Retry-After`. Free and Pro have daily live limits of 100 and 5,000 calls per 24 hours respectively.\nSome endpoints use more than one live call. Check `X-Quota-Limit` and `X-Quota-Remaining` for daily usage.\n\n**Support:** include the `X-Trace-Id` response header, if present, when asking about a specific request.\n\n**Timeouts:** allow 60 seconds. Most answers take 1-3 seconds.\n\n**More pages:** where an answer has a `paginationToken`, send it back, with `start` moved on by the number of items you\ngot. Other endpoints take `page` or `offset`.\n\n## Errors\n\nEvery error looks like `{\"message\": \"...\", \"code\": \"...\"}`.\n\n| Status | Code | What to do |\n|---|---|---|\n| 400 | `BAD_REQUEST` | Check the parameters (including Free caps: `limit <= 25` on search, `<= 20` items on batch) |\n| 401 | `UNAUTHORIZED` | Check your API key |\n| 403 | `KEY_DISABLED` | Use another key |\n| 403 | `ACCOUNT_SUSPENDED` | Contact us |\n| 403 | `SUBSCRIPTION_REQUIRED` | Use Pro or Enterprise for bulk CSV and async export endpoints |\n| 403 | `INSUFFICIENT_CREDITS` | Add prepaid credits |\n| 404 | `NOT_FOUND` | It doesn't exist, or isn't public |\n| 429 | `QUOTA_EXCEEDED` | Your daily limit is used up. `Retry-After` gives the seconds to wait |\n| 429 | `RATE_LIMITED` | Your plan's per-minute fair-use limit, or we're at capacity. Wait `Retry-After` seconds |\n| 500 | `SERVICE_UNAVAILABLE`, `INTERNAL_ERROR` | Try again in a moment |\n"
  },
  "paths": {
   "/health": {
@@ -51,7 +51,7 @@
      "People"
     ],
     "summary": "Profile",
-    "description": "A person's full profile, by `username` (their profile handle) or `url` (their profile URL): send exactly one. With work/personal email and phone when available. Defaults to cached/database records (30-day cache; 0 credits on Unlimited, 1 credit on Free); pass `fresh=true` for a live lookup (1 credit) with email deliverability verification. A live lookup also checks the email against the person's current jobs in `contact.careerCheck` (`match`, `mismatch`, `personal` or `unknown`); an address at a company they no longer work at has `emailStatus` `stale`.",
+    "description": "A person's full profile, by `username` (their profile handle) or `url` (their profile URL): send exactly one. With work/personal email and phone when available. Defaults to cached/database records (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free); pass `fresh=true` for a live lookup (1 credit on Free and Pro, included on Enterprise) with email deliverability verification. A live lookup also checks the email against the person's current jobs in `contact.careerCheck` (`match`, `mismatch`, `personal` or `unknown`); an address at a company they no longer work at has `emailStatus` `stale`.",
     "parameters": [
      {
       "name": "username",
@@ -99,7 +99,7 @@
        "default": false,
        "title": "Fresh"
       },
-      "description": "Fetch live data (1 credit, or 2 for a company looked up by domain) instead of database/cached records (30-day cache; 0 credits on Unlimited, 1 credit on Free), refreshing the 30-day cache"
+      "description": "Fetch live data (included on Enterprise, 1 credit on Free and Pro or 2 for a company by domain) instead of database/cached records (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free), refreshing the 30-day cache"
      }
     ],
     "operationId": "v1PeopleProfile",
@@ -365,7 +365,7 @@
      "People"
     ],
     "summary": "Last activity",
-    "description": "When a person last posted, commented or reacted. **Costs 3 credits.**",
+    "description": "When a person last posted, commented or reacted. **Costs 3 credits on Free and Pro. Included on Enterprise.**",
     "parameters": [
      {
       "name": "username",
@@ -416,7 +416,7 @@
      "People"
     ],
     "summary": "One post",
-    "description": "A post with its most relevant comments. **Costs 2 credits.**",
+    "description": "A post with its most relevant comments. **Costs 2 credits on Free and Pro. Included on Enterprise.**",
     "parameters": [
      {
       "name": "urn",
@@ -685,7 +685,7 @@
      "People"
     ],
     "summary": "Experience",
-    "description": "Every role in a person's experience, with its skills. Defaults to cached/database records (30-day cache; 0 credits on Unlimited, 1 credit on Free); pass `fresh=true` for a live lookup (1 credit).",
+    "description": "Every role in a person's experience, with its skills. Defaults to cached/database records (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free); pass `fresh=true` for a live lookup (1 credit on Free and Pro, included on Enterprise).",
     "parameters": [
      {
       "name": "url",
@@ -708,7 +708,7 @@
        "default": false,
        "title": "Fresh"
       },
-      "description": "Fetch live data (1 credit, or 2 for a company looked up by domain) instead of database/cached records (30-day cache; 0 credits on Unlimited, 1 credit on Free), refreshing the 30-day cache"
+      "description": "Fetch live data (included on Enterprise, 1 credit on Free and Pro or 2 for a company by domain) instead of database/cached records (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free), refreshing the 30-day cache"
      }
     ],
     "operationId": "v1PeoplePositionSkills",
@@ -995,7 +995,7 @@
      "Companies"
     ],
     "summary": "Company",
-    "description": "One company, by exactly one of `username` (the last part of the company's page URL, or the page URL), `id` (the numeric company id) or `domain` (its website domain). Every lookup answers in the same shape: page and profile (`name`, `universalName`, `pageUrl`, `tagline`, `description`, `type`, `phone`, `website`, `domain`, `logo`, `cover`, `coverCropped`, `isClaimable`, `callToAction`, `pageVerification`, `affiliatedPages`), size and place (`staffCount`, `employeeCountRange`, `headquarter`, `locations`, `followers`), business (`industries`, `specialities`, `foundedYear`, `revenueRange`, `fundingStage`, `totalFunding`, `technologies`, `crunchbaseUrl`); what a source doesn't know is empty. Defaults to cached/database records (30-day cache; 0 credits on Unlimited, 1 credit on Free); pass `fresh=true` for a live lookup: 1 credit by `username` or `id`, 2 credits by `domain` (it makes two live calls: the domain search, then the company).",
+    "description": "One company, by exactly one of `username` (the last part of the company's page URL, or the page URL), `id` (the numeric company id) or `domain` (its website domain). Every lookup answers in the same shape: page and profile (`name`, `universalName`, `pageUrl`, `tagline`, `description`, `type`, `phone`, `website`, `domain`, `logo`, `cover`, `coverCropped`, `isClaimable`, `callToAction`, `pageVerification`, `affiliatedPages`), size and place (`staffCount`, `employeeCountRange`, `headquarter`, `locations`, `followers`), business (`industries`, `specialities`, `foundedYear`, `revenueRange`, `fundingStage`, `totalFunding`, `technologies`, `crunchbaseUrl`); what a source doesn't know is empty. Defaults to cached/database records (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free); pass `fresh=true` for a live lookup. Enterprise includes this call. On Free and Pro it costs 1 credit by `username` or `id`, 2 credits by `domain` (it makes two live calls: the domain search, then the company).",
     "parameters": [
      {
       "name": "username",
@@ -1061,7 +1061,7 @@
        "default": false,
        "title": "Fresh"
       },
-      "description": "Fetch live data (1 credit, or 2 for a company looked up by domain) instead of database/cached records (30-day cache; 0 credits on Unlimited, 1 credit on Free), refreshing the 30-day cache"
+      "description": "Fetch live data (included on Enterprise, 1 credit on Free and Pro or 2 for a company by domain) instead of database/cached records (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free), refreshing the 30-day cache"
      }
     ],
     "operationId": "v1CompaniesDetails",
@@ -1219,7 +1219,7 @@
      "Companies"
     ],
     "summary": "Search companies",
-    "description": "Search the company database by name, domain, industry, head-office location, size, revenue, funding, technology and listing status. Send a JSON body with any filters from GET `/v1/companies/fields` (an empty body matches every company); a list matches any of its values, and ranges are `{min, max}` objects. Every filter here is about the company, so names carry no `company` prefix: `name` (one name, matching any name containing it unless `exactName` is true), `domains`, `locations` (country or city names of the head office; a country name filters on the country, anything else on the city), `countries`, `cities`, `sizes` (codes `A` to `I`), `keywords` (words anywhere in the description, so a firm that only mentions the term, for example a bank serving hedge funds, also matches; needs `countries`, `locations`, `industries` or `domains` with it), `followers` and `apps`. `exclude` leaves matches out. Any other key is refused with 400. Pages: `page` from 1 and `limit` results per page (default 25, at most 5,000). Each company has `name`, `universalName`, `pageUrl` and `tagline` (the description cut to 240 characters at a word), plus `description` (in full), `domain`, `website`, `industry`, `employeeCountRange`, `headquarter` {country, city}, `contactCount` and the other fields in GET `/v1/companies/fields` when known (unknown fields are omitted). Results are sorted by `contactCount`, most first. Included with Unlimited (0 credits; 1 credit per result returned on Free, `limit <= 25`).",
+    "description": "Search the company database by name, domain, industry, head-office location, size, revenue, funding, technology and listing status. Send a JSON body with any filters from GET `/v1/companies/fields` (an empty body matches every company); a list matches any of its values, and ranges are `{min, max}` objects. Every filter here is about the company, so names carry no `company` prefix: `name` (one name, matching any name containing it unless `exactName` is true), `domains`, `locations` (country or city names of the head office; a country name filters on the country, anything else on the city), `countries`, `cities`, `sizes` (codes `A` to `I`), `keywords` (words anywhere in the description, so a firm that only mentions the term, for example a bank serving hedge funds, also matches; needs `countries`, `locations`, `industries` or `domains` with it), `followers` and `apps`. `exclude` leaves matches out. Any other key is refused with 400. Pages: `page` from 1 and `limit` results per page (default 25, at most 5,000). Each company has `name`, `universalName`, `pageUrl` and `tagline` (the description cut to 240 characters at a word), plus `description` (in full), `domain`, `website`, `industry`, `employeeCountRange`, `headquarter` {country, city}, `contactCount` and the other fields in GET `/v1/companies/fields` when known (unknown fields are omitted). Results are sorted by `contactCount`, most first. Included with Pro and Enterprise (0 credits; 1 credit per result returned on Free, `limit <= 25`).",
     "parameters": [],
     "operationId": "postV1CompaniesSearch",
     "responses": {
@@ -1740,7 +1740,7 @@
      "Companies"
     ],
     "summary": "Count matching companies",
-    "description": "Count companies matching the same filters as POST `/v1/companies/search`. Included with Unlimited (0 credits; 1 credit on Free).",
+    "description": "Count companies matching the same filters as POST `/v1/companies/search`. Included with Pro and Enterprise (0 credits; 1 credit on Free).",
     "parameters": [],
     "operationId": "postV1CompaniesCount",
     "responses": {
@@ -2231,7 +2231,7 @@
      "Companies"
     ],
     "summary": "Export companies",
-    "description": "Start a bulk CSV export of the companies matching the same filters as POST `/v1/companies/search`. Requires Unlimited plan (USD 399/mo, 0 credits).",
+    "description": "Start a bulk CSV export of the companies matching the same filters as POST `/v1/companies/search`. Requires Pro or Enterprise (0 credits).",
     "parameters": [],
     "operationId": "postV1CompaniesExports",
     "responses": {
@@ -2753,7 +2753,7 @@
      "Companies"
     ],
     "summary": "Company export status",
-    "description": "Check the status of a company export job. When it is completed, `downloadUrl` is the path to fetch the CSV from. Requires Unlimited plan (USD 399/mo, 0 credits).",
+    "description": "Check the status of a company export job. When it is completed, `downloadUrl` is the path to fetch the CSV from. Requires Pro or Enterprise (0 credits).",
     "parameters": [
      {
       "name": "exportId",
@@ -2869,7 +2869,7 @@
      "Companies"
     ],
     "summary": "Download company export",
-    "description": "The finished export as CSV, with the same field names as the API. Send your API key as on any other call. Answers 409 `NOT_READY` while the export is still running. Requires Unlimited plan (USD 399/mo, 0 credits).",
+    "description": "The finished export as CSV, with the same field names as the API. Send your API key as on any other call. Answers 409 `NOT_READY` while the export is still running. Requires Pro or Enterprise (0 credits).",
     "parameters": [
      {
       "name": "exportId",
@@ -3501,7 +3501,7 @@
      "Jobs"
     ],
     "summary": "Search jobs",
-    "description": "Search job postings by title words (`keywords`), description words, hiring company (name, domain, username or numeric id), department, country, region or city, employment type (`jobType`: `fullTime`, `partTime`, `contract`, `temporary`, `volunteer`, `internship`, `other`), workplace (`onsiteRemote`: `onSite`, `remote`, `hybrid`), advertised salary and dates (`datePosted`: `anyTime`, `pastMonth`, `pastWeek` or `past24Hours`; or `postedBetween` {min, max}). `status` is `open` by default (`closed` or `any` widen it). `groupByCompany` answers with one row per hiring company and its matching jobs instead of one row per job. Any other key is refused with 400. Pages: `page` from 1 and `limit` results per page (default 25, at most 5,000). Each job found is also kept for GET `/v1/jobs/details`. Included with Unlimited (0 credits; 1 credit per result returned on Free, `limit <= 25`).",
+    "description": "Search job postings by title words (`keywords`), description words, hiring company (name, domain, username or numeric id), department, country, region or city, employment type (`jobType`: `fullTime`, `partTime`, `contract`, `temporary`, `volunteer`, `internship`, `other`), workplace (`onsiteRemote`: `onSite`, `remote`, `hybrid`), advertised salary and dates (`datePosted`: `anyTime`, `pastMonth`, `pastWeek` or `past24Hours`; or `postedBetween` {min, max}). `status` is `open` by default (`closed` or `any` widen it). `groupByCompany` answers with one row per hiring company and its matching jobs instead of one row per job. Any other key is refused with 400. Pages: `page` from 1 and `limit` results per page (default 25, at most 5,000). Each job found is also kept for GET `/v1/jobs/details`. Included with Pro and Enterprise (0 credits; 1 credit per result returned on Free, `limit <= 25`).",
     "parameters": [],
     "operationId": "postV1JobsSearch",
     "responses": {
@@ -3835,7 +3835,7 @@
      "Jobs"
     ],
     "summary": "Company hiring",
-    "description": "How much each of up to 50 `companies` (domains or company usernames) is hiring, with job counts by status and recent jobs. Included with Unlimited (0 credits; 1 credit on Free).",
+    "description": "How much each of up to 50 `companies` (domains or company usernames) is hiring, with job counts by status and recent jobs. Included with Pro and Enterprise (0 credits; 1 credit on Free).",
     "parameters": [],
     "operationId": "postV1CompaniesHiring",
     "responses": {
@@ -4029,7 +4029,7 @@
      "Jobs"
     ],
     "summary": "Job",
-    "description": "A full job posting. Defaults to cached listings (30-day cache; 0 credits on Unlimited, 1 credit on Free); pass `fresh=true` for a live lookup (1 credit).",
+    "description": "A full job posting. Defaults to cached listings (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free); pass `fresh=true` for a live lookup (1 credit on Free and Pro, included on Enterprise).",
     "parameters": [
      {
       "name": "id",
@@ -4059,7 +4059,7 @@
        "default": false,
        "title": "Fresh"
       },
-      "description": "Fetch live data (1 credit, or 2 for a company looked up by domain) instead of database/cached records (30-day cache; 0 credits on Unlimited, 1 credit on Free), refreshing the 30-day cache"
+      "description": "Fetch live data (included on Enterprise, 1 credit on Free and Pro or 2 for a company by domain) instead of database/cached records (30-day cache; 0 credits on Pro and Enterprise, 1 credit on Free), refreshing the 30-day cache"
      }
     ],
     "operationId": "v1JobsDetails",
@@ -4480,7 +4480,7 @@
      "People"
     ],
     "summary": "Search people",
-    "description": "Search the contact database by role, seniority, department, location, career history, contact details on record, and the employer's name, domain, industry, size, funding and technology. Send a JSON body with any filters from GET `/v1/people/fields` (an empty body matches everyone); a list matches any of its values, and ranges are `{min, max}` objects. `keywords` matches the profile headline and `school` the education; these and the other keyword filters (`aboutKeywords`, `skills`, `companyKeywords`) need a location or industry filter with them (`locations`, `countries`, `regions`, `continents`, `companyCountries`, `industries` or `companyDomains`). `locations` takes country or city names (a country name filters on the country, anything else on the city); `company` takes one company name and matches any name containing it unless `exactCompanyName` is true. `exclude` leaves matches out and `previous` searches earlier roles. Any other key is refused with 400. Pages: `page` from 1 and `limit` results per page (default 25, at most 5,000). Included with Unlimited (0 credits; 1 credit per result returned on Free, `limit <= 25`).",
+    "description": "Search the contact database by role, seniority, department, location, career history, contact details on record, and the employer's name, domain, industry, size, funding and technology. Send a JSON body with any filters from GET `/v1/people/fields` (an empty body matches everyone); a list matches any of its values, and ranges are `{min, max}` objects. `keywords` matches the profile headline and `school` the education; these and the other keyword filters (`aboutKeywords`, `skills`, `companyKeywords`) need a location or industry filter with them (`locations`, `countries`, `regions`, `continents`, `companyCountries`, `industries` or `companyDomains`). `locations` takes country or city names (a country name filters on the country, anything else on the city); `company` takes one company name and matches any name containing it unless `exactCompanyName` is true. `exclude` leaves matches out and `previous` searches earlier roles. Any other key is refused with 400. Pages: `page` from 1 and `limit` results per page (default 25, at most 5,000). Included with Pro and Enterprise (0 credits; 1 credit per result returned on Free, `limit <= 25`).",
     "parameters": [],
     "operationId": "postV1PeopleSearch",
     "responses": {
@@ -5478,7 +5478,7 @@
      "People"
     ],
     "summary": "Count matching people",
-    "description": "Count people matching the same filters as POST `/v1/people/search` (without `page` and `limit`). A count that takes longer answers with a `countId` to poll. Included with Unlimited (0 credits; 1 credit on Free).",
+    "description": "Count people matching the same filters as POST `/v1/people/search` (without `page` and `limit`). A count that takes longer answers with a `countId` to poll. Included with Pro and Enterprise (0 credits; 1 credit on Free).",
     "parameters": [],
     "operationId": "postV1PeopleCount",
     "responses": {
@@ -6534,7 +6534,7 @@
      "People"
     ],
     "summary": "Export people",
-    "description": "Start a bulk CSV export of the people matching the same filters as POST `/v1/people/search` (up to 50,000 rows per export; `maxRows` stops it earlier). Requires Unlimited plan (USD 399/mo, 0 credits).",
+    "description": "Start a bulk CSV export of the people matching the same filters as POST `/v1/people/search` (up to 50,000 rows per export; `maxRows` stops it earlier). Requires Pro or Enterprise (0 credits).",
     "parameters": [],
     "operationId": "postV1PeopleExports",
     "responses": {
@@ -7530,7 +7530,7 @@
      "People"
     ],
     "summary": "People export status",
-    "description": "Check the status of a people export job. When it is completed, `downloadUrl` is the path to fetch the CSV from. Requires Unlimited plan (USD 399/mo, 0 credits).",
+    "description": "Check the status of a people export job. When it is completed, `downloadUrl` is the path to fetch the CSV from. Requires Pro or Enterprise (0 credits).",
     "parameters": [
      {
       "name": "exportId",
@@ -7646,7 +7646,7 @@
      "People"
     ],
     "summary": "Download people export",
-    "description": "The finished export as CSV, with the same field names as the API. Send your API key as on any other call. Answers 409 `NOT_READY` while the export is still running. Requires Unlimited plan (USD 399/mo, 0 credits).",
+    "description": "The finished export as CSV, with the same field names as the API. Send your API key as on any other call. Answers 409 `NOT_READY` while the export is still running. Requires Pro or Enterprise (0 credits).",
     "parameters": [
      {
       "name": "exportId",
@@ -7919,7 +7919,7 @@
      "People"
     ],
     "summary": "People by phone (batch)",
-    "description": "Batch reverse lookup of people from phone numbers: send `phones`. Included with Unlimited (0 credits; 1 credit per item on Free, up to 20 items per request).",
+    "description": "Batch reverse lookup of people from phone numbers: send `phones`. Included with Pro and Enterprise (0 credits; 1 credit per item on Free, up to 20 items per request).",
     "parameters": [],
     "operationId": "postV1PeopleByPhone",
     "responses": {
@@ -8053,7 +8053,7 @@
      "People"
     ],
     "summary": "People by personal email (batch)",
-    "description": "Batch reverse lookup of people from personal email addresses: send `emails`. Included with Unlimited (0 credits; 1 credit per item on Free, up to 20 items per request).",
+    "description": "Batch reverse lookup of people from personal email addresses: send `emails`. Included with Pro and Enterprise (0 credits; 1 credit per item on Free, up to 20 items per request).",
     "parameters": [],
     "operationId": "postV1PeopleByPersonalEmail",
     "responses": {
@@ -8187,7 +8187,7 @@
      "Companies"
     ],
     "summary": "Find colleagues",
-    "description": "People working at one company, given its `companyDomain` or `companyPageUrl`, optionally narrowed by `title`. Included with Unlimited (0 credits; 1 credit on Free).",
+    "description": "People working at one company, given its `companyDomain` or `companyPageUrl`, optionally narrowed by `title`. Included with Pro and Enterprise (0 credits; 1 credit on Free).",
     "parameters": [],
     "operationId": "postV1CompaniesPeople",
     "responses": {
@@ -8336,7 +8336,7 @@
      "Companies"
     ],
     "summary": "Find decision makers",
-    "description": "Senior decision makers at one company, given its `company` name, `companyDomain` or `companyPageUrl`. Included with Unlimited (0 credits; 1 credit on Free).",
+    "description": "Senior decision makers at one company, given its `company` name, `companyDomain` or `companyPageUrl`. Included with Pro and Enterprise (0 credits; 1 credit on Free).",
     "parameters": [],
     "operationId": "postV1CompaniesDecisionMakers",
     "responses": {
@@ -8511,7 +8511,7 @@
      "People"
     ],
     "summary": "Enrich by profile URL",
-    "description": "Batch enrich people from profile URLs or handles (`profileUrls`), returning emails, phones, and career data. Included with Unlimited (0 credits; 1 credit per item on Free, up to 20 items per request).",
+    "description": "Batch enrich people from profile URLs or handles (`profileUrls`), returning emails, phones, and career data. Included with Pro and Enterprise (0 credits; 1 credit per item on Free, up to 20 items per request).",
     "parameters": [],
     "operationId": "postV1PeopleEnrichByUrl",
     "responses": {
@@ -8645,7 +8645,7 @@
      "People"
     ],
     "summary": "Enrich by work email",
-    "description": "Batch enrich people from work email addresses (`emails`). Included with Unlimited (0 credits; 1 credit per item on Free, up to 20 items per request).",
+    "description": "Batch enrich people from work email addresses (`emails`). Included with Pro and Enterprise (0 credits; 1 credit per item on Free, up to 20 items per request).",
     "parameters": [],
     "operationId": "postV1PeopleEnrichByEmail",
     "responses": {
@@ -8769,7 +8769,7 @@
      "People"
     ],
     "summary": "Enrich by name and company",
-    "description": "Batch enrich `people`, each a name plus a company name or domain. Included with Unlimited (0 credits; 1 credit per item on Free, up to 20 items per request).",
+    "description": "Batch enrich `people`, each a name plus a company name or domain. Included with Pro and Enterprise (0 credits; 1 credit per item on Free, up to 20 items per request).",
     "parameters": [],
     "operationId": "postV1PeopleEnrichByName",
     "responses": {
@@ -8938,7 +8938,7 @@
      "People"
     ],
     "summary": "Enrich CSV",
-    "description": "Upload a CSV (as `text/csv`, `multipart/form-data`, or JSON `{\"csv\": \"...\"}`) for synchronous contact enrichment. The answer is your file with its own columns as sent plus the found fields, named as in GET `/v1/people/fields`. Requires Unlimited plan (USD 399/mo, 0 credits).",
+    "description": "Upload a CSV (as `text/csv`, `multipart/form-data`, or JSON `{\"csv\": \"...\"}`) for synchronous contact enrichment. The answer is your file with its own columns as sent plus the found fields, named as in GET `/v1/people/fields`. Requires Pro or Enterprise (0 credits).",
     "parameters": [],
     "operationId": "postV1PeopleEnrichCsv",
     "responses": {
@@ -8995,7 +8995,7 @@
      "Emails"
     ],
     "summary": "Verify emails",
-    "description": "Verify deliverability for 1 to 20 email addresses. Pass `wait=true` to poll and return parsed verdicts in one call, or omit it to receive a `jobId`. Included with Unlimited (0 credits; 1 credit per email on Free, up to 20 items per request).",
+    "description": "Verify deliverability for 1 to 20 email addresses. Pass `wait=true` to poll and return parsed verdicts in one call, or omit it to receive a `jobId`. Included with Pro and Enterprise (0 credits; 1 credit per email on Free, up to 20 items per request).",
     "parameters": [
      {
       "name": "wait",

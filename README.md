@@ -9,15 +9,16 @@ This repository contains the official Python and TypeScript clients, 58 public A
 | Base URL | `https://api.twobit.ai/v1` |
 | Authentication | `X-API-Key` header |
 | Free plan | 100 credits on sign-up, no card |
-| Pro | $399/month, flat, for unlimited database search, enrichment, contact data, email verification and exports (fair use: 5 requests a minute) |
-| A profile with work email and phone number | 1 credit ($0.10) on Free, included in Pro |
-| Live pull at request time | `fresh=true`, $0.10 on every plan |
+| Pro | $129/month for solopreneurs and small teams: unlimited database search, enrichment, contact data, email verification and exports (fair use: 5 non-live requests a minute) |
+| Enterprise | $399/month: everything in Pro plus live fetches at no extra charge, up to 1 per minute |
+| A profile with work email and phone number | 1 credit ($0.10) on Free, included in Pro and Enterprise |
+| Live pull at request time | `fresh=true`, $0.10 on Free and Pro, included in Enterprise |
 | MCP server | `https://api.twobit.ai/mcp`, registry name `ai.twobit/twobit` |
 | OpenAPI | [`openapi.json`](openapi.json) (OpenAPI 3.1) |
 
 ## Python and TypeScript clients
 
-Set `TWO_BIT_API_KEY` in your server environment. Both clients send one request per call and never retry automatically. The account check is free. A database company lookup uses one credit on Free and is included on Pro.
+Set `TWO_BIT_API_KEY` in your server environment. Both clients send one request per call and never retry automatically. The account check is free. A database company lookup uses one credit on Free and is included on Pro and Enterprise.
 
 ### Python 3.10+
 
@@ -232,8 +233,9 @@ Check that your key works and see the credits you have left. [Reference](https:/
 ## Pricing
 
 - **Free:** 100 credits on sign-up. More credits are $0.10 each. A database lookup is 1 credit per record returned.
-- **Pro:** $399/month for unlimited database search, enrichment, contact data, email verification and bulk exports, under fair use of 5 requests a minute per account.
-- **Live pulls:** $0.10 per successful call on every plan; a few multi-call lookups cost $0.20 to $0.30. Errors are free.
+- **Pro:** $129/month, for solopreneurs and small teams only. Unlimited database search, enrichment, contact data, email verification and bulk exports, under fair use of 5 non-live requests a minute per account. If we determine your organization is an enterprise, we notify you before moving you to Enterprise.
+- **Enterprise:** $399/month. Everything in Pro plus live fetches at no extra charge, up to 1 live request a minute per account.
+- **Live pulls on Free and Pro:** $0.10 per successful call; a few multi-call lookups cost $0.20 to $0.30. Errors are free.
 
 Details at [twobit.ai/pricing](https://twobit.ai/pricing).
 
