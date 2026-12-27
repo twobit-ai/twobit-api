@@ -1,5 +1,7 @@
 # Two Bit API
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/twobit-ai-mcp-4de82604/badge.svg)](https://www.tensorblock.co/mcp/servers/twobit-ai-mcp-4de82604)
+
 Two Bit is a B2B data API for people and company data: search 800M+ people and 100M+ companies, enrich contacts with work emails and phone numbers, verify emails, and pull live profiles on demand.
 
 This repository contains the official Python and TypeScript clients, 58 public API operations, workflow examples and the MCP server setup. The full reference is at [twobit.ai/docs](https://twobit.ai/docs).
